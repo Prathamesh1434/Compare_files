@@ -38,5 +38,22 @@ class TestFileComparator(unittest.TestCase):
         text_b = extract_text('tests/test4_B.xlsx')
         self.assertNotEqual(text_a, text_b)
 
+    def test_extract_text_from_docx(self):
+        """Tests text extraction from a .docx file."""
+        text = extract_text('tests/test5_A.docx')
+        self.assertEqual(text, "This is a docx test file.")
+
+    def test_docx_files_are_different(self):
+        """Tests that two different docx files produce different text."""
+        text_a = extract_text('tests/test5_A.docx')
+        text_b = extract_text('tests/test5_B.docx')
+        self.assertNotEqual(text_a, text_b)
+
+    def test_docx_files_are_identical(self):
+        """Tests that two identical docx files produce the same text."""
+        text_a = extract_text('tests/test5_A.docx')
+        text_b = extract_text('tests/test5_C.docx')
+        self.assertEqual(text_a, text_b)
+
 if __name__ == '__main__':
     unittest.main()

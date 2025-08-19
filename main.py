@@ -5,6 +5,7 @@ from pptx import Presentation
 import argparse
 import openpyxl
 import difflib
+import docx
 
 def extract_text_from_txt(filepath):
     """Extracts text from a .txt file."""
@@ -44,6 +45,14 @@ def extract_text_from_pptx(filepath):
                 text += shape.text + "\n"
     return text
 
+def extract_text_from_docx(filepath):
+    """Extracts text from a .docx file."""
+    doc = docx.Document(filepath)
+    full_text = []
+    for para in doc.paragraphs:
+        full_text.append(para.text)
+    return '\n'.join(full_text)
+
 def extract_text(filepath):
     """Extracts text from a file, calling the appropriate function based on extension."""
     _, extension = os.path.splitext(filepath)
@@ -59,6 +68,8 @@ def extract_text(filepath):
         return extract_text_from_pdf(filepath)
     elif extension == '.pptx':
         return extract_text_from_pptx(filepath)
+    elif extension == '.docx':
+        return extract_text_from_docx(filepath)
     else:
         raise ValueError(f"Unsupported file type: {extension}")
 
